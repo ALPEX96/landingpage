@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>[Nome Azienda] — Prodotti Tipici & Pesce Fresco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --a-bg:      #F5EFE3;
+      --a-bg2:     #EDE5D3;
+      --a-primary: #243B23;
+      --a-accent:  #C47B1A;
+      --a-text:    #1A1A14;
+      --a-muted:   #6B6051;
+      --a-card:    #FAF5EB;
+      --a-border:  #D4C4A0;
+
+      --s-bg:      #050D1A;
+      --s-bg2:     #080F20;
+      --s-primary: #0D7A98;
+      --s-accent:  #D4A845;
+      --s-text:    #DFF0F6;
+      --s-muted:   #7AA8BC;
+      --s-card:    #0B1B2E;
+      --s-border:  #1A3E58;
+
+      --bg:      var(--a-bg);
+      --bg2:     var(--a-bg2);
+      --primary: var(--a-primary);
+      --accent:  var(--a-accent);
+      --text:    var(--a-text);
+      --muted:   var(--a-muted);
+      --card:    var(--a-card);
+      --border:  var(--a-border);
+
+      --t: all 0.55s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    body.sea {
+      --bg:      var(--s-bg);
+      --bg2:     var(--s-bg2);
+      --primary: var(--s-primary);
+      --accent:  var(--s-accent);
+      --text:    var(--s-text);
+      --muted:   var(--s-muted);
+      --card:    var(--s-card);
+      --border:  var(--s-border);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: var(--t);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(0,0,0,0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: var(--t);
+      gap: 8px;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.78);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: white; text-decoration: none;
+      white-space: nowrap; flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: flex; background: rgba(255,255,255,0.13);
+      border-radius: 100px; padding: 3px; gap: 0;
+    }
+    .pill button {
+      border: none; background: transparent;
+      color: rgba(255,255,255,0.65);
+      font-family: 'Crimson Text', serif;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 100px;
+      cursor: pointer; transition: all 0.28s;
+      white-space: nowrap;
+    }
+    .pill button.on { background: white; color: #111; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh; position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 90px 24px 60px;
+    }
+    .hero-alp {
+      background: linear-gradient(175deg,
+        #0C1E0F 0%, #1A3A1A 25%, #2C5030 50%, #4A7040 70%, #7A9E5A 88%, #B8C888 100%);
+    }
+    .hero-sea {
+      background: radial-gradient(ellipse at 50% 0%,
+        #0A2040 0%, #061228 35%, #040A18 70%, #020608 100%);
+    }
+
+    /* Stars for sea hero */
+    .stars {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 180px 180px, 280px 280px, 420px 420px;
+      background-position: 0 0, 90px 70px, 40px 200px;
+      opacity: 0.6;
+    }
+
+    /* Mountain SVG */
+    .mtn {
+      position: absolute; bottom: 0; left: 0; right: 0; width: 100%;
+      pointer-events: none;
+    }
+
+    /* Wave */
+    .waves-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 100px; overflow: hidden; pointer-events: none;
+    }
+    @keyframes wv { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .waves-inner {
+      width: 200%; animation: wv 9s linear infinite;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 560px; }
+    .eyebrow {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-bottom: 14px;
+    }
+    h1.hero-h {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 9vw, 3.8rem); font-weight: 700;
+      color: white; line-height: 1.12; margin-bottom: 14px;
+    }
+    h1.hero-h em { font-style: italic; color: #F0D070; }
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: rgba(255,255,255,0.72); line-height: 1.65;
+      margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-w {
+      background: white; color: #111; border: none;
+      padding: 12px 28px; border-radius: 100px;
+      font-family: 'Crimson Text', serif; font-size: 1rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s;
+    }
+    .btn-w:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    .btn-o {
+      background: transparent; color: white;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      padding: 12px 28px; border-radius: 100px;
+      font-family: 'Crimson Text', serif; font-size: 1rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s;
+    }
+    .btn-o:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ── SHARED SECTION CHROME ── */
+    .sec { padding: 60px 24px; max-width: 860px; margin: 0 auto; }
+    .sec-full { padding: 60px 0; background: var(--bg2); transition: background 0.55s; }
+    .sec-full .sec-in { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    .stag {
+      display: block; font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px; transition: color 0.55s;
+    }
+    h2.sh {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700;
+      color: var(--primary); line-height: 1.2; margin-bottom: 12px;
+      transition: color 0.55s;
+    }
+    .divider {
+      width: 44px; height: 2px; background: var(--accent);
+      margin: 14px 0 28px; transition: background 0.55s;
+    }
+    .sdesc {
+      font-size: 1.08rem; color: var(--muted);
+      line-height: 1.75; max-width: 580px;
+      margin-bottom: 36px; transition: color 0.55s;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 1.08rem; line-height: 1.85;
+      color: var(--text); margin-bottom: 36px; transition: color 0.55s;
+    }
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media(min-width:500px){ .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 16px; text-align: center;
+      transition: all 0.55s;
+    }
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--accent); line-height: 1; margin-bottom: 6px;
+    }
+    .stat-l {
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.04em; color: var(--muted); transition: color 0.55s;
+    }
+
+    /* ── CATEGORY TABS ── */
+    .ctabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .ctab {
+      border: 1.5px solid var(--border); background: transparent;
+      color: var(--muted); font-family: 'Crimson Text', serif;
+      font-size: 0.92rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 100px; cursor: pointer; transition: all 0.28s;
+    }
+    .ctab:hover, .ctab.on {
+      background: var(--primary); color: white; border-color: var(--primary);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .pcard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 15px; transition: all 0.4s;
+    }
+    .pcard:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    body.sea .pcard:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+    .pname {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      font-weight: 500; color: var(--text);
+      margin-bottom: 5px; transition: color 0.55s;
+    }
+    .pdesc {
+      font-size: 0.86rem; color: var(--muted); line-height: 1.5;
+      margin-bottom: 10px; transition: color 0.55s;
+    }
+    .atags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .atag {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 100px;
+      border: 1px solid var(--border); color: var(--muted);
+      transition: all 0.55s;
+    }
+    .noal { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+
+    /* ── SCHEDULE ── */
+    .sgrid {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+    }
+    @media(min-width:520px){ .sgrid { grid-template-columns: 1fr 1fr; } }
+    .scard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 18px; transition: all 0.55s;
+      position: relative; overflow: hidden;
+    }
+    .scard.hl { border-color: var(--accent); }
+    .scard.hl::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+    }
+    .dbadge {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 100px; margin-bottom: 10px;
+    }
+    .dbadge.alp { background: rgba(196,123,26,0.14); color: #C47B1A; }
+    .dbadge.sea { background: rgba(13,122,152,0.2); color: #2CB8D8; }
+    .dbadge.hom { background: rgba(120,120,120,0.12); color: var(--muted); }
+    .sday {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      font-weight: 700; color: var(--primary); margin-bottom: 8px; transition: color 0.55s;
+    }
+    .sloc { font-size: 0.98rem; font-weight: 600; color: var(--text); transition: color 0.55s; }
+    .sloc .sub { font-size: 0.78em; opacity: 0.55; font-weight: 400; }
+    .stime { font-size: 0.88rem; color: var(--muted); margin-top: 2px; transition: color 0.55s; }
+    .smore { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .snote { font-size: 0.83rem; color: var(--accent); font-style: italic; margin-top: 5px; }
+
+    /* ── FORM ── */
+    .fbox {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px 24px; transition: all 0.55s;
+    }
+    .fgrp { margin-bottom: 18px; }
+    .flabel {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 7px; transition: color 0.55s;
+    }
+    .finput {
+      width: 100%; padding: 12px 15px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--text);
+      font-family: 'Crimson Text', serif; font-size: 1rem;
+      transition: border-color 0.25s, background 0.55s, color 0.55s;
+      outline: none;
+    }
+    .finput:focus { border-color: var(--accent); }
+    textarea.finput { min-height: 88px; resize: vertical; }
+    .chk-group { display: flex; flex-direction: column; gap: 10px; }
+    .chk-item {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      font-size: 0.96rem; color: var(--text); transition: color 0.55s;
+    }
+    .chk-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; }
+    .fbtn {
+      width: 100%; padding: 14px;
+      background: var(--primary); color: white; border: none;
+      border-radius: 10px; font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 500; cursor: pointer; transition: all 0.3s;
+    }
+    .fbtn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .fok { display: none; text-align: center; padding: 28px 16px; }
+    .fok.show { display: block; }
+    .fok-check {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 1.6rem;
+    }
+    .fok h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--primary); margin-bottom: 10px; transition: color 0.55s;
+    }
+    .fok p { color: var(--muted); font-size: 1rem; transition: color 0.55s; }
+
+    /* ── CONTACT ── */
+    .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    @media(max-width:400px){ .cgrid { grid-template-columns: 1fr; } }
+    .ccard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 18px; text-align: center; transition: all 0.55s;
+    }
+    .cico {
+      width: 42px; height: 42px; margin: 0 auto 12px;
+      background: var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; transition: background 0.55s;
+    }
+    .cico svg { width: 18px; height: 18px; fill: white; }
+    .clbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .cval { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: var(--text); transition: color 0.55s; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary); color: rgba(255,255,255,0.65);
+      text-align: center; padding: 36px 24px; transition: background 0.55s;
+    }
+    footer strong { color: white; font-family: 'Playfair Display', serif; }
+    footer small { font-size: 0.8rem; line-height: 1.6; }
+
+    /* ── UTIL ── */
+    .hidden { display: none !important; }
+    #prodotti, #pesce, #chisiamo, #orari, #ordine, #contatti { scroll-margin-top: 65px; }
+
+    /* ── FADE IN ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content { animation: fadeUp 0.9s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand" id="nav-brand">[Nome Azienda]</a>
+  <div class="nav-right">
+    <div class="pill" id="sec-pill">
+      <button id="btn-alp" class="on" onclick="switchSec('alp')" data-it="Prodotti Tipici" data-de="Alpenspez.">Prodotti Tipici</button>
+      <button id="btn-sea" onclick="switchSec('sea')" data-it="Pesce" data-de="Fisch">Pesce</button>
+    </div>
+    <div class="pill">
+      <button id="li" class="on" onclick="setLang('it')">IT</button>
+      <button id="ld" onclick="setLang('de')">DE</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ALPINE ── -->
+<section class="hero hero-alp" id="hero-alp">
+  <div class="hero-content">
+    <p class="eyebrow" data-it="Alto Adige · Dal 1994" data-de="Südtirol · Seit 1994">Alto Adige · Dal 1994</p>
+    <h1 class="hero-h" data-it="Sapori autentici<br>delle <em>nostre montagne</em>" data-de="Authentische Aromen<br>unserer <em>Berge</em>">Sapori autentici<br>delle <em>nostre montagne</em></h1>
+    <p class="hero-sub" data-it="Formaggi, Speck, Salumi e prodotti tipici dell'Alto Adige — portati da noi ogni lunedì e martedì." data-de="Käse, Speck, Wurst und Südtiroler Spezialitäten — direkt zu Ihnen jeden Montag und Dienstag.">Formaggi, Speck, Salumi e prodotti tipici dell'Alto Adige — portati da noi ogni lunedì e martedì.</p>
+    <div class="hero-btns">
+      <a href="#prodotti" class="btn-w" data-it="Scopri i prodotti" data-de="Produkte entdecken">Scopri i prodotti</a>
+      <a href="#orari" class="btn-o" data-it="Orari & Luoghi" data-de="Zeiten & Orte">Orari & Luoghi</a>
+    </div>
+  </div>
+  <!-- Mountain silhouette -->
+  <svg class="mtn" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 L0,150 L70,100 L140,140 L210,70 L300,130 L380,40 L460,110 L540,65 L620,130 L720,20 L800,90 L880,50 L960,120 L1040,80 L1120,150 L1200,100 L1300,160 L1380,110 L1440,150 L1440,220 Z" fill="#12260F" opacity="0.55"/>
+    <path d="M0,220 L0,175 L100,140 L220,170 L340,125 L480,165 L580,130 L700,155 L800,125 L920,160 L1040,140 L1160,175 L1280,148 L1440,170 L1440,220 Z" fill="#0A1A09" opacity="0.85"/>
+  </svg>
+</section>
+
+<!-- ── HERO SEA ── -->
+<section class="hero hero-sea hidden" id="hero-sea">
+  <div class="stars"></div>
+  <div class="hero-content">
+    <p class="eyebrow" data-it="Pesce Fresco · Giovedì & Venerdì" data-de="Frischer Fisch · Donnerstag & Freitag">Pesce Fresco · Giovedì & Venerdì</p>
+    <h1 class="hero-h" data-it="Il mare<br>arriva <em>da te</em>" data-de="Das Meer<br>kommt <em>zu dir</em>">Il mare<br>arriva <em>da te</em></h1>
+    <p class="hero-sub" data-it="Oltre 20 tipi di pesce fresco, molluschi e crostacei. Selezionati ogni settimana, portati fino a te." data-de="Über 20 Sorten frischer Fisch, Muscheln und Krebstiere. Wöchentlich ausgewählt, zu Ihnen gebracht.">Oltre 20 tipi di pesce fresco, molluschi e crostacei. Selezionati ogni settimana, portati fino a te.</p>
+    <div class="hero-btns">
+      <a href="#pesce" class="btn-w" data-it="Scopri il pesce" data-de="Fisch entdecken">Scopri il pesce</a>
+      <a href="#orari" class="btn-o" data-it="Orari & Luoghi" data-de="Zeiten & Orte">Orari & Luoghi</a>
+    </div>
+  </div>
+  <!-- Waves -->
+  <div class="waves-wrap">
+    <div class="waves-inner">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <path d="M0,40 C180,70 360,10 540,40 C720,70 900,10 1080,40 C1260,70 1350,20 1440,40 L1440,80 L0,80 Z" fill="#071524" opacity="0.7"/>
+        <path d="M0,55 C160,30 380,70 600,50 C820,30 1040,70 1260,50 L1440,55 L1440,80 L0,80 Z" fill="#030A14" opacity="0.9"/>
+      </svg>
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <path d="M0,40 C180,70 360,10 540,40 C720,70 900,10 1080,40 C1260,70 1350,20 1440,40 L1440,80 L0,80 Z" fill="#071524" opacity="0.7"/>
+        <path d="M0,55 C160,30 380,70 600,50 C820,30 1040,70 1260,50 L1440,55 L1440,80 L0,80 Z" fill="#030A14" opacity="0.9"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHI SIAMO ── -->
+<div class="sec-full" id="chisiamo">
+  <div class="sec-in" style="padding-top:60px;padding-bottom:60px">
+    <span class="stag" data-it="La nostra storia" data-de="Unsere Geschichte">La nostra storia</span>
+    <h2 class="sh" data-it="Trent'anni di passione familiare" data-de="Drei Jahrzehnte Familienleidenschaft">Trent'anni di passione familiare</h2>
+    <div class="divider"></div>
+    <p class="about-text" data-it="Da oltre 30 anni percorriamo ogni settimana le strade dell'Alto Adige portando i prodotti migliori direttamente da chi li produce a chi li apprezza. La nostra è un'azienda a conduzione familiare: ogni formaggio viene scelto personalmente, ogni fornitore è un rapporto di fiducia consolidato nel tempo. Quando giovedì e venerdì arriva il pesce fresco, è lo stesso impegno: solo il meglio, solo prodotti di cui essere fieri. Per noi la qualità non è uno slogan — è il motivo per cui siamo qui ogni mattina." data-de="Seit über 30 Jahren fahren wir jede Woche durch die Straßen Südtirols und bringen die besten Produkte direkt vom Erzeuger zum Käufer. Unser Betrieb ist ein Familienunternehmen: Jeder Käse wird persönlich ausgewählt, jeder Lieferant ist eine langjährige Vertrauensbeziehung. Wenn donnerstags und freitags der Frischfisch ankommt, gilt dasselbe Engagement: nur das Beste, nur Produkte, auf die wir stolz sein können. Qualität ist für uns kein Slogan — es ist der Grund, warum wir jeden Morgen hier sind.">Da oltre 30 anni percorriamo ogni settimana le strade dell'Alto Adige portando i prodotti migliori direttamente da chi li produce a chi li apprezza. La nostra è un'azienda a conduzione familiare: ogni formaggio viene scelto personalmente, ogni fornitore è un rapporto di fiducia consolidato nel tempo. Quando giovedì e venerdì arriva il pesce fresco, è lo stesso impegno: solo il meglio, solo prodotti di cui essere fieri. Per noi la qualità non è uno slogan — è il motivo per cui siamo qui ogni mattina.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-n">30+</div>
+        <div class="stat-l" data-it="Anni di attività" data-de="Jahre Erfahrung">Anni di attività</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">50+</div>
+        <div class="stat-l" data-it="Prodotti selezionati" data-de="Produkte">Prodotti selezionati</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">5</div>
+        <div class="stat-l" data-it="Giorni alla settimana" data-de="Tage/Woche">Giorni alla settimana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">100%</div>
+        <div class="stat-l" data-it="Familia" data-de="Familie">Familia</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ALPINE ── -->
+<section class="sec" id="prodotti">
+  <span class="stag" data-it="Lunedì & Martedì" data-de="Montag & Dienstag">Lunedì & Martedì</span>
+  <h2 class="sh" data-it="Prodotti Tipici dell'Alto Adige" data-de="Südtiroler Spezialitäten">Prodotti Tipici dell'Alto Adige</h2>
+  <div class="divider"></div>
+  <p class="sdesc" data-it="Oltre 30 tipi di formaggi, Speck IGP, salumi, pane e prodotti della tradizione. Gli allergeni sono indicati su ogni prodotto." data-de="Über 30 Käsesorten, Speck g.g.A., Wurstwaren, Brot und traditionelle Produkte. Allergene sind bei jedem Produkt angegeben.">Oltre 30 tipi di formaggi, Speck IGP, salumi, pane e prodotti della tradizione. Gli allergeni sono indicati su ogni prodotto.</p>
+  <div class="ctabs" id="atabs">
+    <button class="ctab on" onclick="filterP('alp','all',this)" data-it="Tutti" data-de="Alle">Tutti</button>
+    <button class="ctab" onclick="filterP('alp','formaggi',this)" data-it="Formaggi" data-de="Käse">Formaggi</button>
+    <button class="ctab" onclick="filterP('alp','salumi',this)" data-it="Speck & Salumi" data-de="Speck & Wurst">Speck & Salumi</button>
+    <button class="ctab" onclick="filterP('alp','altro',this)" data-it="Pane & Altro" data-de="Brot & Mehr">Pane & Altro</button>
+  </div>
+  <div class="pgrid" id="alp-grid"></div>
+</section>
+
+<!-- ── PRODUCTS SEA ── -->
+<section class="sec hidden" id="pesce">
+  <span class="stag" data-it="Giovedì & Venerdì" data-de="Donnerstag & Freitag">Giovedì & Venerdì</span>
+  <h2 class="sh" data-it="Pesce Fresco" data-de="Frischer Fisch">Pesce Fresco</h2>
+  <div class="divider"></div>
+  <p class="sdesc" data-it="Oltre 20 tipi tra pesce, molluschi e crostacei. La disponibilità varia in base alla stagione e alla pesca settimanale." data-de="Über 20 Sorten Fisch, Muscheln und Krebstiere. Die Verfügbarkeit variiert je nach Saison und Fang.">Oltre 20 tipi tra pesce, molluschi e crostacei. La disponibilità varia in base alla stagione e alla pesca settimanale.</p>
+  <div class="ctabs" id="stabs">
+    <button class="ctab on" onclick="filterP('sea','all',this)" data-it="Tutti" data-de="Alle">Tutti</button>
+    <button class="ctab" onclick="filterP('sea','pesce',this)" data-it="Pesce" data-de="Fisch">Pesce</button>
+    <button class="ctab" onclick="filterP('sea','molluschi',this)" data-it="Molluschi" data-de="Muscheln">Molluschi</button>
+    <button class="ctab" onclick="filterP('sea','crostacei',this)" data-it="Crostacei" data-de="Krebstiere">Crostacei</button>
+  </div>
+  <div class="pgrid" id="sea-grid"></div>
+</section>
+
+<!-- ── SCHEDULE ── -->
+<div class="sec-full" id="orari">
+  <div class="sec-in" style="padding-top:60px;padding-bottom:60px">
+    <span class="stag" data-it="Dove e quando" data-de="Wo und wann">Dove e quando</span>
+    <h2 class="sh" data-it="Orari & Luoghi" data-de="Zeiten & Orte">Orari & Luoghi</h2>
+    <div class="divider"></div>
+    <p class="sdesc" data-it="Siamo ambulanti: ogni giorno in un posto diverso. Ecco dove trovarci questa settimana." data-de="Wir sind mobil: jeden Tag an einem anderen Ort. Hier finden Sie uns diese Woche.">Siamo ambulanti: ogni giorno in un posto diverso. Ecco dove trovarci questa settimana.</p>
+    <div class="sgrid">
+      <!-- MON -->
+      <div class="scard hl" id="sc0">
+        <span class="dbadge alp" data-it="Prodotti Tipici" data-de="Alpenspezialitäten">Prodotti Tipici</span>
+        <div class="sday" data-it="Lunedì" data-de="Montag">Lunedì</div>
+        <div class="sloc">Cornaiano <span class="sub">(Girlan)</span></div>
+        <div class="stime">08:30 — 10:00</div>
+      </div>
+      <!-- TUE -->
+      <div class="scard hl" id="sc1">
+        <span class="dbadge alp" data-it="Prodotti Tipici" data-de="Alpenspezialitäten">Prodotti Tipici</span>
+        <div class="sday" data-it="Martedì" data-de="Dienstag">Martedì</div>
+        <div class="sloc">Appiano <span class="sub">(Eppan · SSDV)</span></div>
+        <div class="stime">08:30 — 10:00</div>
+      </div>
+      <!-- WED -->
+      <div class="scard" id="sc2">
+        <span class="dbadge hom" data-it="Servizio a domicilio" data-de="Hauslieferung">Servizio a domicilio</span>
+        <div class="sday" data-it="Mercoledì" data-de="Mittwoch">Mercoledì</div>
+        <div class="sloc" data-it="Di casa in casa" data-de="Von Haus zu Haus">Di casa in casa</div>
+        <div class="stime" data-it="Orario variabile" data-de="Wechselzeit">Orario variabile</div>
+        <div class="snote" data-it="Per informazioni sulle zone: scrivici" data-de="Für Zoneninformationen: schreiben Sie uns">Per informazioni sulle zone: scrivici</div>
+      </div>
+      <!-- THU -->
+      <div class="scard" id="sc3">
+        <span class="dbadge sea" data-it="Pesce Fresco" data-de="Frischer Fisch">Pesce Fresco</span>
+        <div class="sday" data-it="Giovedì" data-de="Donnerstag">Giovedì</div>
+        <div class="sloc">Cornaiano <span class="sub">(Girlan)</span></div>
+        <div class="stime">08:30 — 10:00</div>
+        <div class="smore">
+          <div class="sloc">Caldaro <span class="sub">(Kaltern)</span></div>
+          <div class="stime">10:20 — 12:00</div>
+        </div>
+        <div class="smore">
+          <div class="sloc">San Paolo <span class="sub">(St. Pauls)</span></div>
+          <div class="stime">17:00 — 19:00</div>
+        </div>
+      </div>
+      <!-- FRI -->
+      <div class="scard" id="sc4">
+        <span class="dbadge sea" data-it="Pesce Fresco" data-de="Frischer Fisch">Pesce Fresco</span>
+        <div class="sday" data-it="Venerdì" data-de="Freitag">Venerdì</div>
+        <div class="sloc">Appiano <span class="sub">(Eppan · SSDV)</span></div>
+        <div class="stime">08:10 — 12:00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ORDER FORM ── -->
+<section class="sec" id="ordine">
+  <span class="stag" data-it="Nuove modalità" data-de="Neue Möglichkeiten">Nuove modalità</span>
+  <h2 class="sh" data-it="Interesse alla consegna a domicilio?" data-de="Interesse an Hauslieferung?">Interesse alla consegna a domicilio?</h2>
+  <div class="divider"></div>
+  <p class="sdesc" data-it="Stiamo valutando un servizio di ordini online con consegna. Registra il tuo interesse: ci aiuterà a capire la domanda nel tuo territorio." data-de="Wir prüfen einen Online-Bestellservice mit Lieferung. Registrieren Sie Ihr Interesse: Es hilft uns, die Nachfrage einzuschätzen.">Stiamo valutando un servizio di ordini online con consegna. Registra il tuo interesse: ci aiuterà a capire la domanda nel tuo territorio.</p>
+  <div class="fbox">
+    <div id="form-body">
+      <div class="fgrp">
+        <label class="flabel" data-it="Nome e Cognome" data-de="Name und Nachname">Nome e Cognome</label>
+        <input class="finput" id="fn" type="text" placeholder="Mario Rossi">
+      </div>
+      <div class="fgrp">
+        <label class="flabel" data-it="Comune di residenza" data-de="Wohngemeinde">Comune di residenza</label>
+        <input class="finput" id="fl" type="text" placeholder="Es. Appiano, Caldaro, Bolzano…">
+      </div>
+      <div class="fgrp">
+        <label class="flabel" data-it="Email o Telefono" data-de="E-Mail oder Telefon">Email o Telefono</label>
+        <input class="finput" id="fc" type="text" placeholder="email@esempio.it · +39 340 …">
+      </div>
+      <div class="fgrp">
+        <label class="flabel" data-it="Mi interessa ricevere" data-de="Ich möchte erhalten">Mi interessa ricevere</label>
+        <div class="chk-group">
+          <label class="chk-item"><input type="checkbox" id="ca"> <span data-it="Prodotti Tipici (Formaggi, Speck, Salumi…)" data-de="Alpenspezialitäten (Käse, Speck, Wurst…)">Prodotti Tipici (Formaggi, Speck, Salumi…)</span></label>
+          <label class="chk-item"><input type="checkbox" id="cs"> <span data-it="Pesce Fresco (Pesce, Molluschi, Crostacei…)" data-de="Frischer Fisch (Fisch, Muscheln, Krebstiere…)">Pesce Fresco (Pesce, Molluschi, Crostacei…)</span></label>
+          <label class="chk-item"><input type="checkbox" id="cb"> <span data-it="Entrambi" data-de="Beides">Entrambi</span></label>
+        </div>
+      </div>
+      <div class="fgrp">
+        <label class="flabel" data-it="Note (facoltativo)" data-de="Anmerkungen (optional)">Note (facoltativo)</label>
+        <textarea class="finput" id="fnotes" placeholder="…"></textarea>
+      </div>
+      <button class="fbtn" onclick="submitForm()" data-it="Registra il mio interesse" data-de="Mein Interesse registrieren">Registra il mio interesse</button>
+    </div>
+    <div class="fok" id="form-ok">
+      <div class="fok-check">✓</div>
+      <h3 data-it="Grazie, richiesta ricevuta!" data-de="Danke, Anfrage erhalten!">Grazie, richiesta ricevuta!</h3>
+      <p data-it="Ti contatteremo non appena il servizio sarà disponibile nella tua zona." data-de="Wir melden uns, sobald der Service in Ihrer Region verfügbar ist.">Ti contatteremo non appena il servizio sarà disponibile nella tua zona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="sec" id="contatti">
+  <span class="stag" data-it="Contatti" data-de="Kontakt">Contatti</span>
+  <h2 class="sh" data-it="Scrivici o chiamaci" data-de="Schreiben oder anrufen">Scrivici o chiamaci</h2>
+  <div class="divider"></div>
+  <div class="cgrid">
+    <div class="ccard">
+      <div class="cico">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="clbl">Email</div>
+      <div class="cval">email@esempio.it</div>
+    </div>
+    <div class="ccard">
+      <div class="cico">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <div class="clbl" data-it="Telefono / WhatsApp" data-de="Telefon / WhatsApp">Telefono / WhatsApp</div>
+      <div class="cval">+39 000 000 0000</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>[Nome Azienda]</strong><br>
+  <span data-it="Vendita ambulante · Alto Adige · Dal 1994" data-de="Fahrender Händler · Südtirol · Seit 1994">Vendita ambulante · Alto Adige · Dal 1994</span>
+  <br><br>
+  <small data-it="I prodotti possono contenere tracce di allergeni non indicati. In caso di allergie severe, si prega di contattarci prima dell'acquisto." data-de="Produkte können Spuren nicht deklarierter Allergene enthalten. Bei schweren Allergien bitte vor dem Kauf kontaktieren.">I prodotti possono contenere tracce di allergeni non indicati. In caso di allergie severe, si prega di contattarci prima dell'acquisto.</small>
+</footer>
+
+<script>
+// ─────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────
+const ALP = [
+  {cat:'formaggi', it:'Graukäse — Formaggio Grigio', de:'Graukäse', di:'Formaggio magro tipico della Val Venosta, sapore deciso e pungente', dd:'Magerer Käse aus dem Vinschgau, kräftiger Geschmack', al:['Latte']},
+  {cat:'formaggi', it:'Stilfser DOP', de:'Stilfser g.U.', di:'Formaggio a pasta semidura, latte vaccino intero di montagna', dd:'Halbfetter Schnittkäse aus Bergvollmilch', al:['Latte']},
+  {cat:'formaggi', it:'Bergkäse', de:'Bergkäse', di:'Formaggio di montagna stagionato min. 3 mesi', dd:'Hartkäse, mind. 3 Monate gereift', al:['Latte']},
+  {cat:'formaggi', it:'Almkäse', de:'Almkäse', di:'Prodotto in malga d\'alta quota, sapore intenso e aromatico', dd:'Auf Almweiden hergestellt, intensiver Geschmack', al:['Latte']},
+  {cat:'formaggi', it:'Ziegenkäse — Caprino', de:'Ziegenkäse', di:'Formaggio fresco di capra, gusto delicato e cremoso', dd:'Frischer Ziegenkäse, mild und cremig', al:['Latte']},
+  {cat:'formaggi', it:'Weichkäse', de:'Weichkäse', di:'Formaggio morbido a crosta lavata', dd:'Weichkäse mit gewaschener Rinde', al:['Latte']},
+  {cat:'formaggi', it:'Tilsiter', de:'Tilsiter', di:'Formaggio semigrasso leggermente piccante', dd:'Halbfetter Käse, leicht würzig', al:['Latte']},
+  {cat:'formaggi', it:'Raclette', de:'Raclette', di:'Formaggio da fondere, ideale per raclette e fondute', dd:'Schmelzkäse, ideal für Raclette', al:['Latte']},
+  {cat:'formaggi', it:'Fondue Mix', de:'Fondue Mix', di:'Selezione di formaggi per una fonduta perfetta', dd:'Käsemischung für die perfekte Fondue', al:['Latte']},
+  {cat:'formaggi', it:'Formaggio Affumicato', de:'Räucherkäse', di:'Formaggio vaccino affumicato con legno naturale', dd:'Natürlich geräucherter Kuhmilchkäse', al:['Latte']},
+  {cat:'formaggi', it:'Caciotta di Malga', de:'Almkäse morbido', di:'Formaggio morbido di malga, sapore dolce e lattoso', dd:'Weicher Almkäse, mildig und süßlich', al:['Latte']},
+  {cat:'formaggi', it:'Pecorino Stagionato', de:'Gereifter Schafskäse', di:'Formaggio di pecora a stagionatura media', dd:'Halbgereifter Schafskäse', al:['Latte']},
+  {cat:'formaggi', it:'Caprino Stagionato', de:'Gereifter Ziegenkäse', di:'Caprino con stagionatura media e crosta naturale', dd:'Gereifter Ziegenkäse, natürliche Rinde', al:['Latte']},
+  {cat:'salumi', it:'Speck Alto Adige IGP', de:'Südtiroler Speck g.g.A.', di:'Il simbolo dell\'Alto Adige, stagionato 22 settimane con spezie alpine', dd:'Südtirols Wahrzeichen, 22 Wochen mit Alpenkräutern gereift', al:['Solfiti']},
+  {cat:'salumi', it:'Kaminwurzen', de:'Kaminwurze', di:'Salsiccia affumicata tirolese, gusto intenso e speziato', dd:'Geräucherte Tiroler Wurst, intensiv und würzig', al:['Glutine','Solfiti']},
+  {cat:'salumi', it:'Salame di Montagna', de:'Bergsteigersalami', di:'Salame stagionato con spezie alpine selezionate', dd:'Gereifter Salami mit Alpengewürzen', al:['Glutine','Solfiti']},
+  {cat:'salumi', it:'Pancetta Arrotolata', de:'Rollbauchspeck', di:'Pancetta tirolese arrotolata e stagionata', dd:'Gerollter und gereifter Tiroler Bauchspeck', al:['Solfiti']},
+  {cat:'salumi', it:'Würstel Tirolesi', de:'Tiroler Würstel', di:'Würstel tradizionali affumicati, ideali alla griglia', dd:'Traditionelle Würstel, geräuchert, ideal zum Grillen', al:['Glutine','Solfiti','Latte']},
+  {cat:'salumi', it:'Bresaola', de:'Bresaola', di:'Carne bovina stagionata, magra e delicata', dd:'Gereiftes Rindfleisch, mager und zart', al:['Solfiti']},
+  {cat:'salumi', it:'Coppa di Testa', de:'Presssack', di:'Tradizionale salume tirolese', dd:'Traditioneller Tiroler Presssack', al:['Glutine','Solfiti']},
+  {cat:'salumi', it:'Lardo Aromatico', de:'Aromatisches Schmalz', di:'Lardo stagionato con erbe alpine', dd:'Mit Alpenkräutern gereifter Speck', al:['Solfiti']},
+  {cat:'salumi', it:'Cotechino Tirolese', de:'Tiroler Cotechino', di:'Insaccato cotto aromatico tipico delle feste', dd:'Aromatische gekochte Wurst, typisch für Feste', al:['Glutine','Solfiti']},
+  {cat:'altro', it:'Schüttelbrot', de:'Schüttelbrot', di:'Pane croccante tipico altoatesino di segale', dd:'Typisches Südtiroler Roggenknäckebrot', al:['Glutine (Segale)']},
+  {cat:'altro', it:'Vinschgerl', de:'Vinschgauer Brot', di:'Pane della Val Venosta con semi di anice e finocchio', dd:'Vinschgauer Brot mit Anis- und Fenchelkörnern', al:['Glutine (Segale, Frumento)']},
+  {cat:'altro', it:'Uova Fresche', de:'Frische Eier', di:'Uova fresche da galline allevate a terra', dd:'Frische Eier aus Bodenhaltung', al:['Uova']},
+  {cat:'altro', it:'Latte Fresco Intero', de:'Frische Vollmilch', di:'Latte fresco intero pastorizzato', dd:'Frische pasteurisierte Vollmilch', al:['Latte']},
+  {cat:'altro', it:'Burro di Malga', de:'Almbutter', di:'Burro artigianale prodotto in malga d\'alta quota', dd:'Handwerklich hergestellte Almbutter', al:['Latte']},
+  {cat:'altro', it:'Yogurt Artigianale', de:'Handgemachter Joghurt', di:'Yogurt intero naturale, cremoso e denso', dd:'Natürlicher Vollmilchjoghurt, cremig', al:['Latte']},
+  {cat:'altro', it:'Miele dell\'Alto Adige', de:'Südtiroler Honig', di:'Miele di fiori alpini raccolto in quota', dd:'Alpenblusenhonig, in der Höhe geerntet', al:[]},
+  {cat:'altro', it:'Marmellata Artigianale', de:'Hausgemachte Marmelade', di:'Marmellate artigianali di frutta di montagna', dd:'Handgemachte Marmeladen aus Bergfrüchten', al:[]},
+  {cat:'altro', it:'Pane di Segale Integrale', de:'Roggenvollkornbrot', di:'Pane di segale integrale a lievitazione naturale', dd:'Natursauerteig-Roggenvollkornbrot', al:['Glutine (Segale)']},
+];
+
+const SEA = [
+  {cat:'pesce', it:'Branzino', de:'Wolfsbarsch', di:'Pesce fresco del Mediterraneo, carne delicata e pregiata', dd:'Frischer Mittelmeerfisch, zartes Fleisch', al:['Pesce']},
+  {cat:'pesce', it:'Orata', de:'Goldbrasse', di:'Orata fresca, gusto dolce e carne bianca soda', dd:'Frische Goldbrasse, süßer Geschmack', al:['Pesce']},
+  {cat:'pesce', it:'Salmone Atlantico', de:'Atlantischer Lachs', di:'Salmone fresco, ricco di Omega-3 e vitamina D', dd:'Frischer Lachs, reich an Omega-3', al:['Pesce']},
+  {cat:'pesce', it:'Trota Salmonata', de:'Lachsforelle', di:'Trota salmonata allevata in acque pulite di montagna', dd:'In sauberem Bergwasser gezüchtete Lachsforelle', al:['Pesce']},
+  {cat:'pesce', it:'Merluzzo', de:'Kabeljau', di:'Merluzzo fresco, pesce magro per eccellenza', dd:'Frischer Kabeljau, magerer Fisch', al:['Pesce']},
+  {cat:'pesce', it:'Sogliola', de:'Seezunge', di:'Sogliola fresca, filetti teneri e delicatissimi', dd:'Frische Seezunge, zarte Filets', al:['Pesce']},
+  {cat:'pesce', it:'Dentice', de:'Zahnbrasse', di:'Pesce di scoglio pregiato dal sapore intenso', dd:'Edler Felsenfisch mit intensivem Geschmack', al:['Pesce']},
+  {cat:'pesce', it:'Rana Pescatrice', de:'Seeteufel', di:'Coda di rospo, carni sode ideali per brodetti e zuppe', dd:'Seeteufelfilets, ideal für Eintöpfe und Suppen', al:['Pesce']},
+  {cat:'pesce', it:'San Pietro', de:'Petersfisch', di:'Pesce raro e pregiato, carne soda e bianca', dd:'Seltener und edler Fisch, festes weißes Fleisch', al:['Pesce']},
+  {cat:'pesce', it:'Tonno Rosso Fresco', de:'Frischer Roter Thun', di:'Trancio di tonno rosso, ideale alla griglia o crudo', dd:'Rotes Thunfischsteak, ideal gegrillt oder roh', al:['Pesce']},
+  {cat:'pesce', it:'Pesce Spada', de:'Schwertfisch', di:'Tranci di pesce spada fresco, carne compatta e saporita', dd:'Frische Schwertfischsteaks, kompaktes Fleisch', al:['Pesce']},
+  {cat:'pesce', it:'Baccalà — Stoccafisso', de:'Stockfisch', di:'Merluzzo nordico essiccato, da ammollare 2-3 giorni', dd:'Nordischer Trockenkabeljau, 2-3 Tage einweichen', al:['Pesce']},
+  {cat:'molluschi', it:'Polpo', de:'Oktopus', di:'Polpo fresco, ideale bollito, grigliato o in insalata', dd:'Frischer Oktopus, ideal gekocht oder gegrillt', al:['Molluschi']},
+  {cat:'molluschi', it:'Calamari', de:'Tintenfisch', di:'Calamari freschi, teneri e versatili in cucina', dd:'Frische Tintenfische, zart und vielseitig', al:['Molluschi']},
+  {cat:'molluschi', it:'Seppia', de:'Sepia', di:'Seppia fresca, ideale per risotti al nero', dd:'Frische Sepia, ideal für schwarzes Risotto', al:['Molluschi']},
+  {cat:'molluschi', it:'Vongole', de:'Venusmuscheln', di:'Vongole fresche, ideali per pasta alle vongole', dd:'Frische Venusmuscheln, ideal für Pasta', al:['Molluschi']},
+  {cat:'molluschi', it:'Cozze', de:'Miesmuscheln', di:'Cozze fresche, perfette in zuppa o con pasta', dd:'Frische Miesmuscheln, in Suppe oder mit Pasta', al:['Molluschi']},
+  {cat:'molluschi', it:'Capesante', de:'Jakobsmuscheln', di:'Capesante fresche, carnosità eccezionale', dd:'Frische Jakobsmuscheln, außergewöhnlich fleischig', al:['Molluschi']},
+  {cat:'crostacei', it:'Gamberi', de:'Garnelen', di:'Gamberi freschi, ideali crudi o saltati in padella', dd:'Frische Garnelen, ideal roh oder in der Pfanne', al:['Crostacei']},
+  {cat:'crostacei', it:'Scampi', de:'Scampi', di:'Scampi freschi dell\'Adriatico, pregiati e aromatici', dd:'Frische Adriatische Scampi, edel und aromatisch', al:['Crostacei']},
+  {cat:'crostacei', it:'Gamberoni', de:'Riesengarnelen', di:'Gamberoni di taglia grande, polposi e gustosi', dd:'Große Riesengarnelen, fleischig und schmackhaft', al:['Crostacei']},
+  {cat:'crostacei', it:'Mazzancolle', de:'Mazzancolle', di:'Gamberone del Mediterraneo, carne dolce e soda', dd:'Mittelmeergarnele, süßes und festes Fleisch', al:['Crostacei']},
+];
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let sec = 'alp';
+let lang = 'it';
+let alpFil = 'all';
+let seaFil = 'all';
+
+// ─────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────
+function render(type, filter) {
+  const data = type === 'alp' ? ALP : SEA;
+  const grid = document.getElementById(type === 'alp' ? 'alp-grid' : 'sea-grid');
+  const items = filter === 'all' ? data : data.filter(p => p.cat === filter);
+  const none = lang === 'it' ? 'Nessun allergene noto' : 'Keine bekannten Allergene';
+
+  grid.innerHTML = items.map(p => {
+    const name = lang === 'it' ? p.it : p.de;
+    const desc = lang === 'it' ? p.di : p.dd;
+    const tags = p.al.length
+      ? p.al.map(a => `<span class="atag">${a}</span>`).join('')
+      : `<span class="noal">${none}</span>`;
+    return `<div class="pcard"><div class="pname">${name}</div><div class="pdesc">${desc}</div><div class="atags">${tags}</div></div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────
+// SECTION SWITCH
+// ─────────────────────────────────────────
+function switchSec(s) {
+  sec = s;
+  document.getElementById('hero-alp').classList.toggle('hidden', s !== 'alp');
+  document.getElementById('hero-sea').classList.toggle('hidden', s !== 'sea');
+  document.getElementById('prodotti').classList.toggle('hidden', s !== 'alp');
+  document.getElementById('pesce').classList.toggle('hidden', s !== 'sea');
+  document.body.classList.toggle('sea', s === 'sea');
+  document.getElementById('btn-alp').classList.toggle('on', s === 'alp');
+  document.getElementById('btn-sea').classList.toggle('on', s === 'sea');
+
+  // Highlight schedule cards
+  [0,1,2,3,4].forEach(i => {
+    const el = document.getElementById('sc'+i);
+    el.classList.remove('hl');
+    if (s === 'alp' && (i === 0 || i === 1)) el.classList.add('hl');
+    if (s === 'sea' && (i === 3 || i === 4)) el.classList.add('hl');
+  });
+}
+
+// ─────────────────────────────────────────
+// LANGUAGE SWITCH
+// ─────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('li').classList.toggle('on', l === 'it');
+  document.getElementById('ld').classList.toggle('on', l === 'de');
+
+  document.querySelectorAll('[data-it]').forEach(el => {
+    const val = el.getAttribute('data-' + l);
+    if (val) el.innerHTML = val;
+  });
+
+  render('alp', alpFil);
+  render('sea', seaFil);
+}
+
+// ─────────────────────────────────────────
+// FILTER PRODUCTS
+// ─────────────────────────────────────────
+function filterP(type, cat, btn) {
+  if (type === 'alp') alpFil = cat; else seaFil = cat;
+  const tabId = type === 'alp' ? 'atabs' : 'stabs';
+  document.querySelectorAll(`#${tabId} .ctab`).forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  render(type, cat);
+}
+
+// ─────────────────────────────────────────
+// FORM
+// ─────────────────────────────────────────
+function submitForm() {
+  const n = document.getElementById('fn').value.trim();
+  const l = document.getElementById('fl').value.trim();
+  const c = document.getElementById('fc').value.trim();
+  if (!n || !l || !c) {
+    alert(lang === 'it'
+      ? 'Per favore compila almeno nome, comune e contatto.'
+      : 'Bitte füllen Sie Name, Gemeinde und Kontakt aus.');
+    return;
+  }
+  document.getElementById('form-body').style.display = 'none';
+  const ok = document.getElementById('form-ok');
+  ok.classList.add('show');
+  setLang(lang); // re-apply translations to form-ok
+}
+
+// ─────────────────────────────────────────
+// NAV SCROLL OPACITY
+// ─────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+// ─────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────
+render('alp', 'all');
+render('sea', 'all');
+</script>
+</body>
+</html>
